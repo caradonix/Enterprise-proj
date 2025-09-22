@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details - Forma</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #4f46e5;
+            --accent: #ec4899;
+            --light: #f9fafb;
+            --dark: #1f2937;
+            --gray: #9ca3af;
+            --success: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .page-title {
+            margin: 2rem 0;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .info-item {
+            margin-bottom: 1rem;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .info-value {
+            font-size: 1rem;
+        }
+        
+        .file-list {
+            list-style: none;
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: var(--light);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+        
+        .file-item i {
+            margin-right: 1rem;
+            color: var(--secondary);
+        }
+        
+        .file-name {
+            font-weight: 500;
+        }
+        
+        .file-size {
+            margin-left: auto;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #3730a3;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .notes-box {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .footer {
+            margin-top: 3rem;
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>Forma Admin</span>
+            </div>
+            <a href="/admin" class="btn">
+                <i class="fas fa-arrow-left"></i> Back to Orders
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Order #{{ order.id }}</h1>
+        
+        <div class="order-card">
+            <h2 class="card-title">
+                <i class="fas fa-user"></i> Customer Information
+            </h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Full Name</div>
+                    <div class="info-value">{{ order.full_name }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">{{ order.email }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Phone</div>
+                    <div class="info-value">{{ order.phone }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Order Date</div>
+                    <div class="info-value">{{ order.created_at }}</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-card">
+            <h2 class="card-title">
+                <i class="fas fa-box"></i> Order Details
+            </h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Product Type</div>
+                    <div class="info-value">{{ order.product_type }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Materials</div>
+                    <div class="info-value">{{ order.materials or 'None specified' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Price</div>
+                    <div class="info-value price-tag">${{ order.price }}</div>
+                </div>
+            </div>
+            
+            {% if order.notes %}
+            <div class="notes-box">
+                <div class="info-label">Special Instructions</div>
+                <div>{{ order.notes }}</div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="order-card">
+            <h2 class="card-title">
+                <i class="fas fa-map-marker-alt"></i> Shipping Address
+            </h2>
+            <div class="info-value">{{ order.address }}</div>
+        </div>
+        
+        <div class="order-card">
+            <h2 class="card-title">
+                <i class="fas fa-file"></i> Uploaded Files
+            </h2>
+            {% if order.files %}
+                <ul class="file-list">
+                    {% for file in order.files %}
+                    <li class="file-item">
+                        <i class="fas fa-file"></i>
+                        <span class="file-name">{{ file.file_name }}</span>
+                        <span class="file-size">{{ "%.2f"|format(file.file_size / 1024 / 1024) }} MB</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No files uploaded</p>
+            {% endif %}
+        </div>
+        
+        <div class="action-bar">
+            <a href="/admin" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Orders
+            </a>
+            <div class="price-tag">Total: ${{ order.price }}</div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2023 Forma Studio. All rights reserved.</p>
+    </div>
+</body>
+</html>
